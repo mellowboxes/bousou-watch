@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#09080c">
+<title>暴走する感情 ｜ mellowboxes</title>
+<meta name="description" content="『暴走する感情』ミュージックビデオ全編。フルHDで再生できます。">
+<meta property="og:title" content="暴走する感情 ｜ mellowboxes">
+<meta property="og:description" content="MUSIC VIDEO　/　03:01">
+<meta property="og:type" content="video.other">
+<meta property="og:image" content="https://mellowboxes.github.io/bousou-watch/poster.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M0 17h8l4-12 6 23 5-16 3 5h6' stroke='%23ff2656' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#09080c;color:#fbf8f7;font:16px system-ui,sans-serif;min-height:100vh;min-height:100svh;display:grid;place-items:center;color-scheme:dark}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 85% 40%,#40102166,transparent 60%),radial-gradient(ellipse at 8% 70%,#292d4066,transparent 62%)}
+main{width:min(92vw,1320px,144svh);padding:20px 0 25px}
+header,footer,.brand,button{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:10px}
+header{margin-bottom:18px}
+.brand{font-size:19px;font-weight:700;letter-spacing:-.04em;gap:10px}
+.brand svg{width:42px;color:#ff2656}
+.label{font:600 11px ui-monospace,monospace;color:#c1bdc8;letter-spacing:.2em}
+.stage{position:relative;aspect-ratio:16/9;background:#000;box-shadow:0 18px 60px #0007;isolation:isolate}
+video{display:block;width:100%;height:100%;object-fit:contain}
+button{background:none;color:inherit;border:0;justify-content:center;cursor:pointer;padding:0;font:inherit}
+button:focus-visible{outline:3px solid white;outline-offset:5px}
+[hidden]{display:none!important}
+#play{position:absolute;inset:0;margin:auto;width:clamp(54px,7.7vw,92px);aspect-ratio:1;border-radius:50%;background:#080810ae;backdrop-filter:blur(8px);border:1px solid #ffffffbf;box-shadow:0 0 35px #12010877;transition:background .2s,transform .2s}
+#play:hover{background:#da053b;transform:scale(1.06)}
+#play svg{width:35%;margin-left:6%}
+footer{margin-top:22px}
+h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(22px,3vw,36px);margin:0;letter-spacing:.07em}
+.info{display:flex;gap:18px;align-items:center}
+.time{color:#c3bdc6;font:13px monospace;letter-spacing:.07em;white-space:nowrap}
+#share{gap:8px;border:1px solid #ffffff42;padding:0 16px;border-radius:24px;height:43px;font-size:13px}
+#share:hover{border-color:#ff517a}
+#share svg{width:17px}
+#error,#manual{color:#f9d3e2;overflow-wrap:anywhere}
+a{color:inherit}
+@media(max-width:680px){main{width:100%}header,footer,#manual,#error{margin-inline:5vw}.brand{font-size:16px}.label{font-size:10px}.info{display:grid;gap:6px}#share{padding:0 12px}.time{font-size:11px}}
+@media(orientation:landscape) and (max-height:540px){main{width:min(100vw,177.77svh);padding:0}header,footer{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 54 28" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M0 15H12L17 8L24 25L31 3L37 19L41 15H54"/></svg>mellowboxes</div><span class="label">MUSIC VIDEO</span></header>
+<div class="stage">
+<video controls playsinline preload="metadata" poster="poster.jpg" src="mv.mp4" aria-label="暴走する感情 ミュージックビデオ"></video>
+<button id="play" hidden aria-label="暴走する感情を再生"><svg viewBox="0 0 32 36" fill="currentColor" aria-hidden="true"><path d="M2 2L30 18 2 34Z"/></svg></button>
+</div>
+<footer>
+<div class="info"><h1>暴走する感情</h1><span class="time">03:01 &nbsp; / &nbsp; 1080p</span></div>
+<button id="share" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg><span aria-live="polite">共有</span></button>
+</footer>
+<p id="error" role="alert" hidden>動画を読み込めませんでした。<a href="mv.mp4">動画を直接開く</a></p>
+<p id="manual" hidden></p>
+</main>
+<script>
+const v=document.querySelector('video'),play=document.querySelector('#play'),share=document.querySelector('#share'),manual=document.querySelector('#manual');
+const fail=()=>{document.querySelector('#error').hidden=false;play.hidden=true;v.controls=true};
+v.addEventListener('error',fail);
+if(v.error)fail();else{v.controls=false;play.hidden=false}
+v.addEventListener('play',()=>{play.hidden=true;v.controls=true});
+v.addEventListener('ended',()=>{play.hidden=false;v.controls=false});
+play.onclick=()=>{v.controls=true;play.hidden=true;v.play().catch(()=>{if(v.error)fail()})};
+share.hidden=false;
+share.onclick=async()=>{
+ const url=location.href;
+ try{
+  if(navigator.share){await navigator.share({title:document.title,url});return}
+  await navigator.clipboard.writeText(url);
+  share.lastElementChild.textContent='コピーしました';
+  setTimeout(()=>share.lastElementChild.textContent='共有',2000);
+ }catch(e){if(e.name!=='AbortError'){manual.textContent=url;manual.hidden=false}}
+};
+</script>
+</body>
+</html>
